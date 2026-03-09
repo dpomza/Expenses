@@ -2,26 +2,278 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─────────────────────────────────────────────────────────
+   TRON LEGACY — Design System
+   Background:  #010b14  (near-black with blue cast)
+   Primary:     #0ff / #22d3ee  (neon cyan)
+   Secondary:   #f97316  (orange — opposition programs)
+   Card:        #05111f
+   Border:      rgba(0,255,255,0.25) dim / 0.65 bright
+───────────────────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --tron-bg:         #010b14;
+  --tron-card:       #05111f;
+  --tron-card-hi:    #081a2e;
+  --tron-cyan:       #0ff;
+  --tron-cyan-mid:   rgba(0,255,255,0.45);
+  --tron-cyan-dim:   rgba(0,255,255,0.12);
+  --tron-cyan-glow:  rgba(0,255,255,0.35);
+  --tron-orange:     #f97316;
+  --tron-border:     rgba(0,255,255,0.25);
+  --tron-border-hi:  rgba(0,255,255,0.70);
+  --tron-text:       #cce8f4;
+  --tron-muted:      #3a6070;
+  --f-orbitron:      var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+  --f-mono:          var(--font-mono), "Courier New", monospace;
+  --f-body:          ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ── Base ─────────────────────────────────────────────── */
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--tron-bg);
+  color: var(--tron-text);
+  font-family: var(--f-body);
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* ── Grid background (fixed overlay in layout) ────────── */
+.tron-grid-bg {
+  background-image:
+    linear-gradient(rgba(0,255,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.07) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Radial vignette — darkens corners, brighter center */
+.tron-vignette {
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 40%,
+    transparent 0%,
+    rgba(1,11,20,0.55) 100%
+  );
+}
+
+/* ── Typography ───────────────────────────────────────── */
+.font-tron   { font-family: var(--f-orbitron) !important; }
+.font-mono-t { font-family: var(--f-mono) !important; }
+
+/* ── Glow utilities ───────────────────────────────────── */
+.glow-xs  { box-shadow: 0 0 6px  var(--tron-cyan-glow); }
+.glow-sm  { box-shadow: 0 0 12px var(--tron-cyan-glow); }
+.glow     { box-shadow: 0 0 22px var(--tron-cyan-glow), 0 0 6px rgba(0,255,255,0.5); }
+.glow-lg  { box-shadow: 0 0 40px var(--tron-cyan-glow), 0 0 80px rgba(0,255,255,0.15); }
+.glow-orange { box-shadow: 0 0 22px rgba(249,115,22,0.5), 0 0 6px rgba(249,115,22,0.8); }
+
+.glow-text {
+  text-shadow:
+    0 0 8px  var(--tron-cyan),
+    0 0 20px rgba(0,255,255,0.5),
+    0 0 40px rgba(0,255,255,0.2);
+}
+.glow-text-sm { text-shadow: 0 0 6px var(--tron-cyan), 0 0 14px rgba(0,255,255,0.4); }
+
+/* ── Tron card ────────────────────────────────────────── */
+.tron-card {
+  background-color: var(--tron-card);
+  border: 1px solid var(--tron-border);
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px rgba(0,255,255,0.03),
+    inset 0 0 30px rgba(0,255,255,0.02);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.tron-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, rgba(0,255,255,0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+.tron-card:hover {
+  border-color: var(--tron-border-hi);
+  box-shadow:
+    0 0 20px rgba(0,255,255,0.18),
+    0 0 6px  rgba(0,255,255,0.3),
+    inset 0 0 30px rgba(0,255,255,0.03);
+}
+
+/* ── Tron input ───────────────────────────────────────── */
+.tron-input {
+  background-color: rgba(0,0,0,0.45);
+  border: 1px solid rgba(0,255,255,0.25);
+  color: var(--tron-text);
+  border-radius: 3px;
+  font-family: var(--f-mono);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.tron-input::placeholder { color: var(--tron-muted); font-family: var(--f-mono); }
+.tron-input:hover:not(:focus) { border-color: rgba(0,255,255,0.45); }
+.tron-input:focus {
+  outline: none;
+  border-color: var(--tron-cyan);
+  box-shadow: 0 0 0 2px rgba(0,255,255,0.12), 0 0 10px rgba(0,255,255,0.2);
+}
+.tron-input.error {
+  border-color: var(--tron-orange);
+  box-shadow: 0 0 0 2px rgba(249,115,22,0.15), 0 0 10px rgba(249,115,22,0.2);
+}
+.tron-input option { background: #05111f; }
+
+/* ── Buttons ──────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #0ff 0%, #06b6d4 100%);
+  color: #010b14;
+  font-family: var(--f-orbitron);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  border: 1px solid #0ff;
+  box-shadow: 0 0 14px rgba(0,255,255,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  transition: box-shadow 0.15s, background 0.15s;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #6ef 0%, #22d3ee 100%);
+  box-shadow: 0 0 28px rgba(0,255,255,0.65), 0 0 8px rgba(0,255,255,0.9);
+}
+
+.btn-secondary {
+  background: rgba(0,255,255,0.05);
+  color: var(--tron-cyan);
+  font-family: var(--f-orbitron);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  border: 1px solid rgba(0,255,255,0.45);
+  transition: background 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.btn-secondary:hover {
+  background: rgba(0,255,255,0.12);
+  border-color: var(--tron-cyan);
+  box-shadow: 0 0 14px rgba(0,255,255,0.3);
+}
+
+.btn-danger {
+  background: rgba(249,115,22,0.06);
+  color: var(--tron-orange);
+  font-family: var(--f-orbitron);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  border: 1px solid rgba(249,115,22,0.4);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.btn-danger:hover {
+  background: rgba(249,115,22,0.15);
+  box-shadow: 0 0 14px rgba(249,115,22,0.35);
+}
+
+/* ── Section label (Tron-style caps above headings) ────── */
+.tron-label {
+  font-family: var(--f-orbitron);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(0,255,255,0.45);
+}
+
+/* ── Category badge ────────────────────────────────────── */
+.cat-badge {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  border-radius: 2px;
+  padding: 2px 6px;
+}
+
+/* ── Amount display ────────────────────────────────────── */
+.tron-amount {
+  font-family: var(--f-mono);
+  color: var(--tron-cyan);
+  text-shadow: 0 0 8px rgba(0,255,255,0.5);
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--tron-bg); }
+::-webkit-scrollbar-thumb { background: rgba(0,255,255,0.2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,255,255,0.45); }
+
+/* ── Number input — no spinners ────────────────────────── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type="number"] { -moz-appearance: textfield; }
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes tron-pulse {
+  0%, 100% { opacity: 0.55; }
+  50%       { opacity: 1.0;  }
+}
+.tron-pulse { animation: tron-pulse 2.5s ease-in-out infinite; }
+
+@keyframes tron-flicker {
+  0%,19.9%,22%,62.9%,64%,64.9%,70%,100% { opacity: 1; }
+  20%,21.9%,63%,63.9%,65%,69.9%         { opacity: 0.7; }
+}
+.tron-flicker { animation: tron-flicker 8s linear infinite; }
+
+/* ── Corner decorators ────────────────────────────────── */
+.tron-corner {
+  position: relative;
+}
+.tron-corner::after,
+.tron-corner::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(0,255,255,0.55);
+  border-style: solid;
+}
+.tron-corner::before {
+  top: -1px; left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.tron-corner::after {
+  bottom: -1px; right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* ── Divider ──────────────────────────────────────────── */
+.tron-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,255,255,0.4), transparent);
+}
+
+/* ── Row hover reveal actions ─────────────────────────── */
+.tron-card:hover .row-actions { opacity: 1 !important; }
+
+.icon-btn {
+  padding: 5px 7px;
+  border-radius: 3px;
+  cursor: pointer;
+  color: rgba(0,255,255,0.35);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+}
+.icon-btn:hover {
+  color: #0ff;
+  background: rgba(0,255,255,0.1);
+  border-color: rgba(0,255,255,0.35);
+  box-shadow: 0 0 8px rgba(0,255,255,0.2);
+}
+.icon-btn-danger:hover {
+  color: #f97316;
+  background: rgba(249,115,22,0.1);
+  border-color: rgba(249,115,22,0.35);
+  box-shadow: 0 0 8px rgba(249,115,22,0.25);
 }
