@@ -7,7 +7,8 @@ import SpendingChart from "@/app/components/SpendingChart";
 import CategoryChart from "@/app/components/CategoryChart";
 import RecentExpenses from "@/app/components/RecentExpenses";
 import Link from "next/link";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, Download } from "lucide-react";
+import { exportToCSV } from "@/app/lib/utils";
 
 export default function DashboardPage() {
   const { expenses } = useExpenses();
@@ -30,9 +31,20 @@ export default function DashboardPage() {
             Dashboard
           </h1>
         </div>
-        <Link href="/add" className="btn-primary" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", textDecoration: "none" }}>
-          <PlusCircle size={14} /> Add Expense
-        </Link>
+        <div style={{ display: "flex", gap: 10 }}>
+          {expenses.length > 0 && (
+            <button
+              onClick={() => exportToCSV(expenses, categories)}
+              className="btn-secondary"
+              style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 16px" }}
+            >
+              <Download size={13} /> Export Data
+            </button>
+          )}
+          <Link href="/add" className="btn-primary" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", textDecoration: "none" }}>
+            <PlusCircle size={14} /> Add Expense
+          </Link>
+        </div>
       </div>
 
       <div className="tron-divider" />
